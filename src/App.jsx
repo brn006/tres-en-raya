@@ -63,9 +63,11 @@ function App() {
   return (
     
     <div className="app-container" style={{ backgroundImage: `url(${escudoImage})`}} >
-      <header className="header" >
-        <h1>Tres en Raya</h1>
-        <p className="subtitle">Republica Dominicana</p>
+      <header className="header">
+        <div className="header-textbox">
+          <h1>Tres en Raya</h1>
+          <p className="subtitle">Republica Dominicana</p>
+        </div>
       </header>
 
       <div className="game-section" >
@@ -94,7 +96,9 @@ function App() {
       </div>
 
       <footer className="footer">
-        <p>¡¡Viva la República Dominicana!!</p>
+        <div className="footer-textbox">
+          <p>¡¡Viva la República Dominicana!!</p>
+        </div>
       </footer>
     </div>
   )
