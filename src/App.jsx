@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import escudoImage from './assets/escudo.webp'
 
 function App() {
   const [board, setBoard] = useState(Array(9).fill(null))
@@ -54,26 +55,27 @@ function App() {
   // Determinar mensaje
   const isBoardFull = board.every(square => square !== null)
   const statusMessage = winner
-    ? `¡${winner} ganó! 🎉`
+    ? `¡Victoria de ${winner}!!!`
     : isBoardFull
-    ? '¡Empate! 🤝'
+    ? '¡Empate!'
     : `Turno de ${isXNext ? 'X' : 'O'}`
 
   return (
-    <div className="app-container">
-      <header className="header">
+    
+    <div className="app-container" style={{ backgroundImage: `url(${escudoImage})`}} >
+      <header className="header" >
         <h1>Tres en Raya</h1>
         <p className="subtitle">Republica Dominicana</p>
       </header>
 
-      <div className="game-section">
+      <div className="game-section" >
         <div className="status-bar">
           <span className={`status ${winner ? 'winner' : ''}`}>
             {statusMessage}
           </span>
         </div>
 
-        <div className="board">
+        <div className="board" >
           {board.map((value, index) => (
             <button
               key={index}
